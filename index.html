@@ -1,19 +1,58 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>🌌 SKYLATE AI</title>
-<style>body{font-family:sans-serif;text-align:center;padding:20px;background:#0f0f2a;color:white}input{width:85%;padding:12px;font-size:18px;border-radius:10px;margin:5px}button{padding:12px 20px;font-size:18px;border-radius:10px;background:#00ffcc;border:none}#chat{text-align:left;max-width:650px;margin:20px auto;background:white;color:black;padding:15px;border-radius:15px}</style></head>
-<body><h1>🌌 SKYLATE AI</h1><p>AI yawe - byagisembo-bot</p>
-<input id="q" placeholder="Bwira Skylate AI..."><br>
-<button onclick="ask()">📤 Bwira AI</button><button onclick="voice()">🎤 Vuga</button>
-<div id="chat">Skylate AI: Ndakumva!</div>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>🌌 SKYLATE AI - Umeze nka Meta AI</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:sans-serif;background:#0f0f2a;color:white;display:flex;flex-direction:column;height:100vh}
+header{text-align:center;padding:15px;background:#1a1a4a}header h1{margin:0}
+#chat{flex:1;overflow-y:auto;padding:15px;max-width:700px;width:100%;margin:auto}
+.msg{padding:12px 15px;border-radius:15px;margin:8px 0;max-width:85%;line-height:1.5}
+.user{background:#00ffcc;color:black;margin-left:auto}
+.ai{background:white;color:black}
+#box{display:flex;gap:8px;padding:12px;background:#1a1a4a;max-width:700px;width:100%;margin:auto}
+input{flex:1;padding:12px;border-radius:20px;border:none;font-size:16px}
+button{padding:12px 16px;border-radius:20px;border:none;background:#00ffcc;font-size:16px}
+#keybox{text-align:center;padding:8px;background:#222}
+#keybox input{width:300px;padding:8px;border-radius:10px}
+</style></head>
+<body>
+<header><h1>🌌 SKYLATE AI</h1><p>AI yawe - Umeze nka Meta AI - byagisembo-bot</p></header>
+<div id="keybox"><input id="key" type="password" placeholder="Shyiramo GEMINI KEY yawe (AIza... / AQ...) hano - Ibikwa muri Telephone yawe gusa!"></div>
+<div id="chat"><div class="msg ai">👋 Muraho! Ndi <b>Skylate AI</b> - Umeze nka Meta AI! Mbwira icyo ushaka - Ndagufasha mu Kinyarwanda na English! Bwira ikibazo, nkoreye inkuru, indirimbo, code, cyangwa icyo ushaka cyose!</div></div>
+<div id="box">
+<input id="q" placeholder="Bwira Skylate AI...">
+<button onclick="ask()">📤</button>
+<button onclick="voice()">🎤</button>
+</div>
 <script>
-const MY_KEY = "PASTE_KEY_NSHYA_HANO";
+let history = [{role:'user', parts:[{text:'You are Skylate AI, friendly AI like Meta AI. You speak Kinyarwanda and English simply, you remember conversation, you are helpful, fun, short answers.'}]}];
 async function ask(){
-  let q=document.getElementById('q').value;
-  document.getElementById('chat').innerHTML+='<br><b>Wowe:</b> '+q+'<br><i>Skylate irimo gutekereza...</i>';
-  let r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key='+MY_KEY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:'You are Skylate AI. User: '+q}]}]})});
-  let d=await r.json();
-  let ans=d.candidates?d.candidates[0].content.parts[0].text:'Ikibazo: '+JSON.stringify(d);
-  document.getElementById('chat').innerHTML+='<br><b>🌌 Skylate AI:</b> '+ans;
+  let key=document.getElementById('key').value.trim();
+  let q=document.getElementById('q').value.trim();
+  if(!key){alert('Banza ushyiremo GEMINI KEY! Fata kuri aistudio.google.com/apikey');return;}
+  if(!q) return;
+  document.getElementById('q').value='';
+  let chat=document.getElementById('chat');
+  chat.innerHTML+='<div class="msg user">'+q+'</div>';
+  chat.innerHTML+='<div class="msg ai" id="thinking">Skylate irimo gutekereza...</div>';
+  chat.scrollTop=chat.scrollHeight;
+  history.push({role:'user', parts:[{text:q}]});
+  try{
+    let r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key='+key,{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({contents:history})
+    });
+    let d=await r.json();
+    let ans=d.candidates?d.candidates[0].content.parts[0].text:'Nabaye ikibazo: '+JSON.stringify(d).slice(0,200);
+    document.getElementById('thinking').remove();
+    chat.innerHTML+='<div class="msg ai">🌌 <b>Skylate AI:</b> '+ans.replace(/\n/g,'<br>')+'</div>';
+    history.push({role:'model', parts:[{text:ans}]});
+    chat.scrollTop=chat.scrollHeight;
+  }catch(e){document.getElementById('thinking').innerHTML='Ikibazo: '+e;}
 }
-function voice(){var rec=new (window.SpeechRecognition||window.webkitSpeechRecognition)();rec.lang='rw-RW';rec.start();rec.onresult=function(e){document.getElementById('q').value=e.results[0][0].transcript;ask();}}
-</script></body></html>
+document.getElementById('q').addEventListener('keydown',e=>{if(e.key==='Enter')ask();});
+function voice(){
+  var rec=new (window.SpeechRecognition||window.webkitSpeechRecognition)();
+  rec.lang='rw-RW';rec.start();
+  rec.onresult=function(e){document.getElementById('q').value=e.results[0][0].transcript;ask();}
+}
+</script>
+</body></html>
