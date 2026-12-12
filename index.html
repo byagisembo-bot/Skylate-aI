@@ -1,32 +1,24 @@
-import os, requests
-from flask import Flask, request, jsonify
-app = Flask(__name__)
-KEY = os.environ.get("OPENAI_KEY", "")
-
-@app.route("/")
-def home():
-    return """
-    <h1>🌌 SKYLATE AI - byagisembo-bot</h1>
-    <p>AI yawe - Ibaza icyo ushaka!</p>
-    <form action="/ask" method="post">
-    <input name="q" placeholder="Bwira Skylate AI..." style="width:80%;padding:12px;font-size:18px">
-    <button style="padding:12px;font-size:18px">📤 Bwira AI</button>
-    </form>
-    <br><button onclick="startVoice()" style="padding:12px">🎤 Vuga!</button>
-    <script>function startVoice(){var r=new (window.SpeechRecognition||window.webkitSpeechRecognition)();r.lang='rw-RW';r.start();r.onresult=function(e){document.querySelector('input').value=e.results[0][0].transcript;document.forms[0].submit();}}</script>
-    """
-
-@app.route("/ask", methods=["POST"])
-def ask():
-    q = request.form.get("q","")
-    h = {"Authorization": f"Bearer {KEY}", "Content-Type": "application/json"}
-    d = {"model":"gpt-4o-mini","messages":[{"role":"system","content":"You are Skylate AI, helpful AI in Kinyarwanda and English. Answer simply."},{"role":"user","content":q}]}
-    try:
-        r = requests.post("https://api.openai.com/v1/chat/completions", headers=h, json=d, timeout=30)
-        ans = r.json()["choices"][0]["message"]["content"]
-    except Exception as e:
-        ans = f"ChatGPT yananiwe: {e} - Reba OPENAI_KEY muri Secrets"
-    return f"<h2>🌌 SKYLATE AI:</h2><p>{ans}</p><a href='/'>↩ Subira</a>"
-
-if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000)
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🌌 SKYLATE AI</title>
+<style>body{font-family:sans-serif;text-align:center;padding:20px;background:#0f0f2a;color:white}input{width:80%;padding:12px;font-size:18px;border-radius:10px}button{padding:12px 20px;font-size:18px;border-radius:10px;background:#00ffcc;border:none}#chat{text-align:left;max-width:600px;margin:20px auto;background:white;color:black;padding:15px;border-radius:15px}</style>
+</head><body>
+<h1>🌌 SKYLATE AI</h1><p>AI yawe - byagisembo-bot - Ihujwe na ChatGPT</p>
+<input id="key" placeholder="Shyiramo OPENAI KEY (sk-...) - Ibikwa muri Telephone yawe gusa!" type="password"><br><br>
+<input id="q" placeholder="Bwira Skylate AI..."><br><br>
+<button onclick="ask()">📤 Bwira AI</button>
+<button onclick="voice()">🎤 Vuga</button>
+<div id="chat">Skylate AI: Ndakumva! Bwira icyo ushaka...</div>
+<script>
+async function ask(){
+  let q=document.getElementById('q').value;
+  let key=document.getElementById('key').value;
+  if(!key){alert('Banza ushyiremo OPENAI KEY!');return;}
+  document.getElementById('chat').innerHTML+='<br><b>Wowe:</b> '+q+'<br><i>Skylate irimo gutekereza...</i>';
+  let r=await fetch('https://api.openai.com/v1/chat/completions',{method:'POST',headers:{'Authorization':'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({model:'gpt-4o-mini',messages:[{role:'system',content:'You are Skylate AI, helpful in Kinyarwanda and English.'},{role:'user',content:q}]})});
+  let d=await r.json();
+  let ans=d.choices?d.choices[0].message.content:'Ikibazo: '+JSON.stringify(d);
+  document.getElementById('chat').innerHTML+='<br><b>🌌 Skylate AI:</b> '+ans;
+}
+function voice(){var rec=new (window.SpeechRecognition||window.webkitSpeechRecognition)();rec.lang='rw-RW';rec.start();rec.onresult=function(e){document.getElementById('q').value=e.results[0][0].transcript;ask();}}
+</script></body></html>
