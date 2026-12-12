@@ -1,0 +1,32 @@
+import os, requests
+from flask import Flask, request, jsonify
+app = Flask(__name__)
+KEY = os.environ.get("OPENAI_KEY", "")
+
+@app.route("/")
+def home():
+    return """
+    <h1>🌌 SKYLATE AI - byagisembo-bot</h1>
+    <p>AI yawe - Ibaza icyo ushaka!</p>
+    <form action="/ask" method="post">
+    <input name="q" placeholder="Bwira Skylate AI..." style="width:80%;padding:12px;font-size:18px">
+    <button style="padding:12px;font-size:18px">📤 Bwira AI</button>
+    </form>
+    <br><button onclick="startVoice()" style="padding:12px">🎤 Vuga!</button>
+    <script>function startVoice(){var r=new (window.SpeechRecognition||window.webkitSpeechRecognition)();r.lang='rw-RW';r.start();r.onresult=function(e){document.querySelector('input').value=e.results[0][0].transcript;document.forms[0].submit();}}</script>
+    """
+
+@app.route("/ask", methods=["POST"])
+def ask():
+    q = request.form.get("q","")
+    h = {"Authorization": f"Bearer {KEY}", "Content-Type": "application/json"}
+    d = {"model":"gpt-4o-mini","messages":[{"role":"system","content":"You are Skylate AI, helpful AI in Kinyarwanda and English. Answer simply."},{"role":"user","content":q}]}
+    try:
+        r = requests.post("https://api.openai.com/v1/chat/completions", headers=h, json=d, timeout=30)
+        ans = r.json()["choices"][0]["message"]["content"]
+    except Exception as e:
+        ans = f"ChatGPT yananiwe: {e} - Reba OPENAI_KEY muri Secrets"
+    return f"<h2>🌌 SKYLATE AI:</h2><p>{ans}</p><a href='/'>↩ Subira</a>"
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=5000)
