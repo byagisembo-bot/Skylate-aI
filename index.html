@@ -3,8 +3,8 @@
 <title>🌌 SKYLATE AI</title>
 <style>body{font-family:sans-serif;text-align:center;padding:20px;background:#0f0f2a;color:white}input{width:80%;padding:12px;font-size:18px;border-radius:10px}button{padding:12px 20px;font-size:18px;border-radius:10px;background:#00ffcc;border:none}#chat{text-align:left;max-width:600px;margin:20px auto;background:white;color:black;padding:15px;border-radius:15px}</style>
 </head><body>
-<h1>🌌 SKYLATE AI</h1><p>AI yawe - byagisembo-bot - Ihujwe na ChatGPT</p>
-<input id="key" placeholder="Shyiramo OPENAI KEY (sk-...) - Ibikwa muri Telephone yawe gusa!" type="password"><br><br>
+<h1>🌌 SKYLATE AI</h1><p>AI yawe - byagisembo-bot - Ihujwe na GOOGLE GEMINI - KU BUNTU!</p>
+<input id="key" placeholder="Shyiramo GEMINI KEY (AIza...) - Ibikwa muri Telephone yawe gusa!" type="password"><br><br>
 <input id="q" placeholder="Bwira Skylate AI..."><br><br>
 <button onclick="ask()">📤 Bwira AI</button>
 <button onclick="voice()">🎤 Vuga</button>
@@ -13,11 +13,11 @@
 async function ask(){
   let q=document.getElementById('q').value;
   let key=document.getElementById('key').value;
-  if(!key){alert('Banza ushyiremo OPENAI KEY!');return;}
+  if(!key){alert('Banza ushyiremo GEMINI KEY!');return;}
   document.getElementById('chat').innerHTML+='<br><b>Wowe:</b> '+q+'<br><i>Skylate irimo gutekereza...</i>';
-  let r=await fetch('https://api.openai.com/v1/chat/completions',{method:'POST',headers:{'Authorization':'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({model:'gpt-4o-mini',messages:[{role:'system',content:'You are Skylate AI, helpful in Kinyarwanda and English.'},{role:'user',content:q}]})});
+  let r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key='+key,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:'You are Skylate AI, helpful in Kinyarwanda and English. Answer simply. User: '+q}]}]})});
   let d=await r.json();
-  let ans=d.choices?d.choices[0].message.content:'Ikibazo: '+JSON.stringify(d);
+  let ans=d.candidates?d.candidates[0].content.parts[0].text:'Ikibazo: '+JSON.stringify(d);
   document.getElementById('chat').innerHTML+='<br><b>🌌 Skylate AI:</b> '+ans;
 }
 function voice(){var rec=new (window.SpeechRecognition||window.webkitSpeechRecognition)();rec.lang='rw-RW';rec.start();rec.onresult=function(e){document.getElementById('q').value=e.results[0][0].transcript;ask();}}
