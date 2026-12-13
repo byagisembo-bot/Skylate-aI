@@ -1,85 +1,33 @@
-<!DOCTYPE html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SKYLATE - Hacker + AI Agent</title>
-<style>
-:root{--c:#00ff88}*{box-sizing:border-box}body{margin:0;background:#000;color:var(--c);font-family:monospace;overflow:hidden}
-#screen{height:calc(100vh - 52px);overflow-y:auto;padding:14px;font-size:18px;line-height:1.6;white-space:pre-wrap}
-#bottom{position:fixed;bottom:0;left:0;right:0;height:52px;background:#000;border-top:1px solid var(--c);display:flex;align-items:center;justify-content:space-around;font-size:14px;z-index:20}
-#bottom b{cursor:pointer;padding:8px}
-#panel{position:fixed;bottom:52px;left:0;right:0;max-height:75vh;overflow:auto;background:#000;border:1px solid var(--c);padding:14px;display:none;z-index:30}
-button,select{padding:10px;border-radius:10px;border:1px solid var(--c);background:#000;color:var(--c);font-weight:bold;margin:4px}
-.btn2{background:var(--c);color:#000}.row{display:flex;align-items:center;gap:10px;margin:10px 0}input[type=range]{flex:1}.dot{width:30px;height:30px;border-radius:6px;cursor:pointer;border:2px solid white}.lang{padding:10px;cursor:pointer}.lang.sel{background:var(--c);color:#000;font-weight:bold}
-</style></head>
-<body>
-<div id="screen">👑 SKYLATE - HACKER + AI AGENT
-Just start typing to code like a pro!
-Kanda AI Agent hejuru yo hepfo kugira ngo ubone simulation.
-Kanda Menu kugira ngo uhindure ururimi.</div>
+#!/usr/bin/env python3
+"""AI-assisted recon tool — use ONLY on systems you own or have written permission to test."""
+import subprocess, json, sys, os
+import requests  # pip install requests
 
-<div id="panel"></div>
+OPENROUTER_KEY = os.environ.get("OPENROUTER_API_KEY")  # or use Ollama locally
 
-<div id="bottom">
-<b onclick="showMenu()">Menu</b><b onclick="showSettings()">Settings</b><b onclick="showHelp()">Help</b><b onclick="shareSetup()">Share setup</b><b onclick="showAgent()">AI Agent</b><b onclick="hidePanel()">✕</b>
-</div>
+def run_nmap(target):
+    cmd = ["nmap", "-sV", "--top-ports", "100", "-oX", "-", target]
+    out = subprocess.run(cmd, capture_output=True, text=True)
+    return out.stdout
 
-<script>
-let color='#00ff88', speed=3, fontSize=18, sound=true, lang='C++', mode='hacker';
-let codes={
-'C++':`#include <iostream>\n#include <vector>\n#include <memory>\n#include <thread>\n#include <mutex>\n#include <condition_variable>\n#include <queue>\n#include <future>\nusing namespace std;\nint main(){\n cout<<"SKYLATE BOSS - 10 AI"<<endl;\n vector<string> ai={"LOVER","GENIUS","DOCTOR","TEACHER","BUSINESS","MUSIC","FOOTBALL","COMEDY","PASTOR","SCIENTIST"};\n for(auto &a:ai) cout<<a<<" thinking..."<<endl;\n cout<<"BOSS: DONE!"<<endl;\n return 0;\n}\n`,
-'Python':`print("SKYLATE BOSS - 10 AI")\nai=["LOVER","GENIUS","DOCTOR","TEACHER","BUSINESS","MUSIC","FOOTBALL","COMEDY","PASTOR","SCIENTIST"]\nfor a in ai:\n    print(a,"thinking...")\nprint("BOSS: DONE!")\n`,
-'JavaScript':`console.log("SKYLATE BOSS");\nlet ai=["LOVER","GENIUS","DOCTOR","TEACHER","BUSINESS","MUSIC","FOOTBALL","COMEDY","PASTOR","SCIENTIST"];\nai.forEach(a=>console.log(a+" thinking..."));\nconsole.log("BOSS: DONE!");\n`,
-'Java':`public class Skylate{\n public static void main(String[] a){\n  System.out.println("SKYLATE BOSS - 10 AI");\n }\n}\n`,
-'Go':`package main\nimport "fmt"\nfunc main(){\n fmt.Println("SKYLATE BOSS - 10 AI")\n}\n`,
-'Rust':`fn main(){\n println!("SKYLATE BOSS - 10 AI");\n}\n`
-};
-let pos=0;
-let agentScenes={
-'improve':`◆ UNOFFICIAL CHATGPT AGENT-STYLE SCENE · no OpenAI service connected\n◆ WORKFLOW Plan → browse context → implement → verify\n\n◆ TASK Improve the site, validate the result, and prepare a production release.\n\n  PLAN · 1. Inspect pages  2. Identify issues  3. Implement  4. Run checks  5. Verify release\n  ACTION → list_files(path="public")\n     found: index.html, app.js, styles.css, robots.txt, sitemap.xml\n  ACTION → inspect_page(url="/")\n     status: 200 title: present canonical: present\n  NOTE The core interaction works.\n  CHANGE + public/index.html + semantic explanation + navigation\n  CHANGE + public/sitemap.xml + new tool route\n  CHECK ✓ npm test PASS\n  CHECK ✓ accessibility PASS\n  CHECK ✓ production build PASS\n  VERIFY ✓ GET / 200  ✓ GET /ai-agent-simulator 200\n✓ RESULT Agent-style scene complete.`,
-'bug':`◆ UNOFFICIAL CHATGPT AGENT-STYLE SCENE\n◆ WORKFLOW Plan → browse → implement → verify\n\n◆ TASK Find the regression, repair it, and prove the fix.\n\n  PLAN · Reproduce → trace → patch → test → summarize\n  ACTION → run_tests(scope="focused")\n     FAIL keyboard duplicates one output chunk\n  ACTION → search_code(query="keydown keypress")\n     2 overlapping listeners found\n  NOTE A single key can reach both handlers.\n  CHANGE + app.js + route through one guarded handler\n  CHECK ✓ focused keyboard PASS\n  CHECK ✓ touch PASS\n  CHECK ✓ regression PASS\n  DIFF 1 file, 14 insertions, 9 deletions\n  VERIFY ✓ repeated keypresses produce one chunk each\n✓ RESULT Bug fixed and verified.`
-};
-let curScene='improve';
-function setColor(c){color=c;document.documentElement.style.setProperty('--c',c);document.body.style.color=c;}
-function hidePanel(){document.getElementById('panel').style.display='none';mode='hacker';}
-function showPanel(html){let p=document.getElementById('panel');p.innerHTML=html;p.style.display='block';}
-function showMenu(){
- mode='menu';
- let langs=Object.keys(codes);
- let h='<b>GENERAL PURPOSE</b><br>';
- langs.forEach(l=>{h+=`<div class="lang ${l===lang?'sel':''}" onclick="pickLang('${l}')">${l}</div>`});
- h+='<div class="lang" onclick="pickLang(\'C++\')">C</div><div class="lang">PHP</div><div class="lang">Kotlin</div><div class="lang">Swift</div><div class="lang">Ruby</div><div class="lang">Scala</div><div class="lang">Haskell</div>';
- showPanel(h);
-}
-function pickLang(l){lang=l;pos=0;document.getElementById('screen').innerText='Language: '+l+'\n\nJust start typing...';hidePanel();}
-function showSettings(){
- showPanel(`<b>Settings</b><br>
- <div class="row">Theme <div class="dot" style="background:#00ff88" onclick="setColor('#00ff88')"></div><div class="dot" style="background:#ff00cc" onclick="setColor('#ff00cc')"></div><div class="dot" style="background:#00ccff" onclick="setColor('#00ccff')"></div><div class="dot" style="background:#ff8800" onclick="setColor('#ff8800')"></div></div>
- <div class="row">Matrix Rain <input type="checkbox" checked></div>
- <div class="row">CRT Effect <input type="checkbox" checked></div>
- <div class="row">Typing Speed <input type="range" min="1" max="10" value="${speed}" oninput="speed=this.value"> ${speed} chars/key</div>
- <div class="row">Font Size <input type="range" min="12" max="30" value="${fontSize}" oninput="fontSize=this.value;document.getElementById('screen').style.fontSize=this.value+'px'"> ${fontSize} px</div>
- <div class="row">Terminal Opacity <input type="range" min="50" max="100" value="98"> 98 %</div>
- <div class="row">Sound Effects <input type="checkbox" ${sound?'checked':''} onclick="sound=!sound"></div>
- <div class="row"><button>⌨️ Mechanical</button><button>🎯 Typewriter</button><button>🤖 Cyber</button><button>🥷 Stealth</button></div>`);
-}
-function showHelp(){
- showPanel(`<b>HELP</b><hr>Just start typing to code like a pro!<br><br>Press any key to continue typing.<br><br>Click the language name to change programming language.<br><br><br>Privacy Policy`);
-}
-function shareSetup(){ navigator.clipboard.writeText(location.href+'?theme='+color+'&lang='+lang); alert('Link copied! Share setup: '+lang+' - '+color); }
-function showAgent(){
- mode='agent';
- showPanel(`<b>SCENARIO</b><br><select id="sc" onchange="curScene=this.value"><option value="improve">Improve a website</option><option value="bug">Find and fix a bug</option></select><br>
- <button class="btn2" onclick="runSim()">Run simulation</button><button onclick="resetSim()">Reset</button><button onclick="copyScene()">Copy scene link</button><button onclick="fullScreen()">Full screen</button><br><small>chatgpt-agent-style / ${curScene} - LOCAL TEXT ONLY</small>`);
-}
-function runSim(){ hidePanel(); let el=document.getElementById('screen'); el.innerText=''; let txt=agentScenes[curScene]; let i=0; let t=setInterval(()=>{el.innerText+=txt[i]; i++; el.scrollTop=el.scrollHeight; if(i>=txt.length) clearInterval(t);},6); }
-function resetSim(){ document.getElementById('screen').innerText='Kanda Run simulation...'; }
-function copyScene(){ navigator.clipboard.writeText(location.href+'#'+curScene); alert('Scene link copied!'); }
-function fullScreen(){ document.documentElement.requestFullscreen(); }
-document.addEventListener('keydown',function(e){
- if(mode!=='hacker') return;
- let el=document.getElementById('screen'); let code=codes[lang]||codes['C++'];
- if(pos>=code.length) pos=0;
- if(pos===0) el.innerText='';
- el.innerText+=code.slice(pos,pos+parseInt(speed)); pos+=parseInt(speed); el.scrollTop=el.scrollHeight;
- if(sound){ try{ let a=new AudioContext(); let o=a.createOscillator(); o.connect(a.destination); o.start(); o.stop(a.currentTime+0.02);}catch(e){} }
-});
-</script>
-</body></html>
+def ask_ai(scan_output):
+    prompt = (
+        "You are a pentest assistant. Summarize this nmap XML output: "
+        "list open ports, service versions, notable versions with known CVEs, "
+        "and suggest next enumeration steps.\n\n" + scan_output[:12000]
+    )
+    r = requests.post(
+        "https://openrouter.ai/api/v1/chat/completions",
+        headers={"Authorization": f"Bearer {OPENROUTER_KEY}"},
+        json={"model": "openai/gpt-4o-mini",
+              "messages": [{"role": "user", "content": prompt}]},
+        timeout=120,
+    )
+    return r.json()["choices"][0]["message"]["content"]
+
+if __name__ == "__main__":
+    if len(sys.argv) != 2:
+        print(f"Usage: python {sys.argv[0]} <target-ip-or-domain>")
+        sys.exit(1)
+    xml = run_nmap(sys.argv[1])
+    print(ask_ai(xml) if OPENROUTER_KEY else xml)  # falls back to raw XML without a key
