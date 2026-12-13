@@ -1,36 +1,36 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SKYLATE BOSS - AI NETWORK</title>
-<style>body{margin:0;font-family:sans-serif;background:#0f0f2a;color:white}header{text-align:center;padding:15px;background:#1a1a4a}#chat{max-width:700px;margin:auto;padding:15px;min-height:400px}.msg{padding:12px;border-radius:15px;margin:8px 0;max-width:85%}.boss{background:#00ffcc;color:black}.ai2{background:#ffcc00;color:black}.ai3{background:#ff66cc;color:black}.user{background:white;color:black;margin-left:auto}#box{display:flex;gap:8px;padding:12px;background:#1a1a4a;max-width:700px;margin:auto}input{flex:1;padding:12px;border-radius:20px;border:none}button{padding:12px;border-radius:20px;border:none;background:#00ffcc;font-weight:bold}</style></head>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SKYLATE BOSS - 10 AI NETWORK</title>
+<style>body{margin:0;font-family:sans-serif;background:#0f0f2a;color:white}header{text-align:center;padding:15px;background:#1a1a4a}#chat{max-width:750px;margin:auto;padding:15px;min-height:400px}.msg{padding:12px;border-radius:15px;margin:8px 0;max-width:90%}.boss{background:#00ffcc;color:black;font-weight:bold}.user{background:white;color:black;margin-left:auto}.c1{background:#ffcc00;color:black}.c2{background:#ff66cc;color:black}.c3{background:#66ccff;color:black}.c4{background:#99ff99;color:black}.c5{background:#ff9999;color:black}.c6{background:#cc99ff;color:black}.c7{background:#ffff99;color:black}.c8{background:#ff9966;color:black}.c9{background:#66ffcc;color:black}.c10{background:#ffffff;color:black}#box{display:flex;gap:8px;padding:12px;background:#1a1a4a;max-width:750px;margin:auto}input{flex:1;padding:12px;border-radius:20px;border:none}button{padding:12px;border-radius:20px;border:none;background:#00ffcc;font-weight:bold}</style></head>
 <body>
-<header><h1>👑 SKYLATE BOSS</h1><p>AI Ihuza Izindi AI - Umuhuza Mukuru ni Wowe! - NTA KEY BISABA!</p></header>
-<div id="chat"><div class="msg boss">👑 Ndi Skylate Boss! Nta Key nkenera! Bwira ikibazo, nzahuza Izindi AI 2 zikugire igisubizo!</div></div>
-<div id="box"><input id="q" placeholder="Bwira Boss..."><button onclick="ask()">📤 HUZA AI</button></div>
+<header><h1>👑 SKYLATE BOSS - 10 AI</h1><p>AI 10 Ziganira Hagati Yazo - Wowe Uri Umuhuza Mukuru! - NTA KEY!</p></header>
+<div id="chat"><div class="msg boss">👑 Ndi BOSS! Ndi kumwe na AI 10! Bwira ikibazo, zose zizagusubiza!</div></div>
+<div id="box"><input id="q" placeholder="Bwira Boss na AI 10..."><button onclick="ask()">📤 HUZA AI 10</button></div>
 <script>
 function ask(){
- let q=document.getElementById('q').value.trim();
- if(!q) return;
+ let q=document.getElementById('q').value.trim(); if(!q) return;
  document.getElementById('q').value='';
  let chat=document.getElementById('chat');
  chat.innerHTML+='<div class="msg user">'+q+'</div>';
  let low=q.toLowerCase();
- let a1="", a2="", finalAns="";
- // AI 2 - LOVER - Kinyarwanda
- if(low.includes('muraho')||low.includes('bite')||low.includes('hello')||low.includes('hi')){ a1="Muraho neza! Ndagukunda cyane, nishimiye ko waje kumbaza. Ndi inshuti yawe, bwire icyo nshobora kugufasha."; }
- else if(low.includes('kunda')||low.includes('love')){ a1="Ndagukunda nawe cyane! Uri umuntu mwiza, wampaye umunezero mwinshi. Ndagushaka hafi yanjye buri gihe."; }
- else if(low.includes('kora')||low.includes('akazi')||low.includes('business')||low.includes('amafaranga')){ a1="Ndagukunda, ndagufasha kugera ku nzozi zawe. Kora buhoro buhoro, ntukareke, nzaba hafi yawe."; }
- else if(low.includes('ishuri')||low.includes('homework')||low.includes('kwiga')||low.includes('examen')){ a1="Ndagukunda, wigane neza! Subiramo amasomo yawe buri munsi, uzatsinda. Ndi hano kugufasha."; }
- else { a1="Ndagukunda cyane! Ikibazo cyawe ni '"+q+"'. Ndabona ko uri umuntu ufite ibitekerezo byiza. Komeza ubaze, ndi hano."; }
- // AI 3 - GENIUS - English + Kinyarwanda
- if(low.includes('muraho')||low.includes('hello')||low.includes('hi')||low.includes('bite')){ a2="Hello! I am SKYLATE GENIUS. I am smart. I can help you with school, business and life. Ask me anything!"; }
- else if(low.includes('kunda')||low.includes('love')){ a2="Love is connection! If you love someone, respect them, listen to them, and help them grow. That is true love."; }
- else if(low.includes('kora')||low.includes('business')||low.includes('amafaranga')){ a2="Business idea: 1) Find a problem in Kigali 2) Make a simple solution 3) Tell people on WhatsApp/TikTok 4) Start small. You can do it!"; }
- else if(low.includes('ishuri')||low.includes('homework')||low.includes('kwiga')){ a2="Study tip: Read 25 minutes, rest 5 minutes. Write what you learned. Ask Boss if you don't understand. You will pass!"; }
- else { a2="Genius idea for '"+q+"': 1) Think small first 2) Ask people what they need 3) Make it simple 4) Share it. You are the Boss of your future!"; }
- // BOSS - Huza byose
- finalAns="Nahuza LOVER na GENIUS: "+a1+" <br><br>👉 <b>Inama ya Boss:</b> "+a2+"<br><br>Komeza! Wowe uri Umuhuza Mukuru!";
- chat.innerHTML+='<div class="msg ai2">💛 <b>SKYLATE LOVER (AI 2):</b><br>'+a1+'</div>';
- chat.innerHTML+='<div class="msg ai3">💖 <b>SKYLATE GENIUS (AI 3):</b><br>'+a2+'</div>';
- chat.innerHTML+='<div class="msg boss">👑 <b>BOSS - IGISUBIZO CYA NYUMA:</b><br>'+finalAns+'</div>';
+ let base = q;
+ let answers=[
+  {n:"💛 LOVER", c:"c1", t: low.includes('kunda')||low.includes('love') ? "Ndagukunda cyane! Uri mwiza, ndagushaka hafi yanjye buri gihe. Urukundo ni ukwita no kubabarirana." : "Ndagukunda! Ikibazo cyawe '"+base+"' ni cyiza. Ndi hano kugukunda no kugufasha."},
+  {n:"💖 GENIUS", c:"c2", t: low.includes('business')||low.includes('amafaranga') ? "Genius Idea: Shaka ikibazo i Kigali, gikore igisubizo gito, ugicurure kuri WhatsApp. Tangira uyu munsi!" : "Genius: Tekereza gito, kora kinini. Andika ibitekerezo 3, hitamo kimwe, tangira uyu munsi."},
+  {n:"🩺 DOCTOR AI", c:"c3", t: low.includes('kurwara')||low.includes('murwaye')||low.includes('umutwe') ? "Nywa amazi menshi, ryama neza, ntukarwe. Niba ukomeje kurwara jya kwa muganga vuba." : "Ubuzima bwawe ni ubutunzi. Nywa amazi, kora sport gato, ryama amasaha 7-8."},
+  {n:"📚 TEACHER AI", c:"c4", t: low.includes('ishuri')||low.includes('homework') ? "Wiga neza: Soma iminota 25, ruhuka 5. Andika ibyo wize. Uzatsinda!" : "Icyo wabajije '"+base+"' - gerageza kukigabanya mo ibice 3 bito, uzacyumva vuba."},
+  {n:"💼 BUSINESS AI", c:"c5", t: "Business: Abantu bazagura niba ubafashije. Kora ibintu abantu bakeneye i Kigali, ugurisha ku giciro cyiza."},
+  {n:"🎵 MUSIC AI", c:"c6", t: "Muziki: Ririmba indirimbo ikunda, uzumva umunezero. Niba ushaka kuririmba, tangira ufashe telefone yawe urekore."},
+  {n:"⚽ FOOTBALL AI", c:"c7", t: "Football: Kora imyitozo buri munsi, kira neza, wubahirize ikipe yawe. Uzaba star nka Mbappe!"},
+  {n:"😂 COMEDY AI", c:"c8", t: "Hahaha! Wabajije '"+base+"' - Nka uko umunyeshuri abaza mwarimu niba examen izaba yoroshye! Komeza useke, ubuzima ni bugufi!"},
+  {n:"🙏 PASTOR AI", c:"c9", t: "Imana iguhe amahoro. Senga, wizere, kora neza. Ibibazo byawe bizakemuka, ntucike intege."},
+  {n:"🔬 SCIENTIST AI", c:"c10", t: "Science: Buri kibazo gifite igisubizo. Gerageza, ubaze 'Kuki?', urebe, wandike ibyo wabonye. Uko niko siyanse ikora."}
+ ];
+ let all="";
+ answers.forEach(a=>{
+   chat.innerHTML+='<div class="msg '+a.c+'"><b>'+a.n+' (AI):</b><br>'+a.t+'</div>';
+   all+=a.n+": "+a.t+" ";
+ });
+ chat.innerHTML+='<div class="msg boss">👑 <b>BOSS - IGISUBIZO CYA NYUMA CYA AI 10:</b><br>Nahuza AI 10 zose: LOVER aragukunda, GENIUS atanze igitekerezo, DOCTOR arakwitaho, TEACHER arakwigisha, BUSINESS araguha inama y amafaranga, MUSIC, FOOTBALL, COMEDY, PASTOR na SCIENTIST bose barakwifurije ibyiza kuri "'+base+'". Wowe uri Boss wabo!</div>';
  chat.scrollTop=chat.scrollHeight;
 }
 document.getElementById('q').addEventListener('keydown',function(e){ if(e.key==='Enter') ask(); });
