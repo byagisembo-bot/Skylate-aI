@@ -35,4 +35,73 @@ async function ask(){
  }catch(e){document.getElementById('t').innerHTML='Ikibazo: '+e;}
 }
 </script>
-</body></html>
+</body></html>import os
+import glob
+from google import genai
+
+# 1. Kwemeza API Key
+api_key = os.environ.get("GEMINI_API_KEY")
+if not api_key:
+    raise ValueError("Nta GEMINI_API_KEY yabonetse. Nyamuneka yishyire muri GitHub Secrets.")
+
+client = genai.Client(api_key=api_key)
+
+# 2. Ubwoko bwa dosiye za kode AI izajya isuzuma
+extensions = ("*.py", "*.js", "*.ts", "*.php", "*.java", "*.html", "*.cpp", "*.c", "*.go")
+files_to_review = []
+
+for ext in extensions:
+    files_to_review.extend(glob.glob(f"**/{ext}", recursive=True))
+
+# Kwirinda gusuzuma iyi dosiye ya review.py ubwayo cyangwa ama-folders y'ibikoresho
+ignored_dirs = ("venv", "node_modules", ".git", "__pycache__", ".github")
+filtered_files = [
+    f for f in files_to_review 
+    if f != "review.py" and not any(part in ignored_dirs for part in f.split(os.sep))
+]
+
+# 3. Amabwiriza agenga AI
+amabwiriza = """
+Uri umugenzuzi w'umutekano n'ubuziranenge bwa kode (Defensive Code Auditor).
+Sesengura iyi kode y'umushinga ikurikira:
+1. Erekana amakosa (bugs) n'ibyuho by'umutekano (vulnerabilities nk'ibyo muri OWASP Top 10).
+2. Vuga neza izina rya dosiye n'umurongo (line) aho ikosa riri.
+3. Tanga igisubizo cy'uko byakosorwa ukoresheje kode itekanye.
+4. Niba nta kosa rihari, andika ngo "✅ Nta kibazo cy'umutekano cyangwa ikosa rigaragara muri iyi kode."
+Subiza mu rurimi rw'Ikinyarwanda cyangwa Icyongereza cyumvikana neza.
+"""
+
+raporo_yose = ["# 🛡️ Raporo y'Isuzuma rya AI (AI Code Security Review)\n"]
+
+if not filtered_files:
+    raporo_yose.append("Nta dosiye za kode zabonetse zo gusuzuma.")
+else:
+    for file_path in filtered_files:
+        try:
+            with open(file_path, "r", encoding="utf-8") as f:
+                kode = f.read()
+            
+            # Gusimbuka dosiye zirimo ubusa
+            if not kode.strip():
+                continue
+
+            print(f"Irimo gusuzuma: {file_path}...")
+            
+            igisubizo = client.models.generate_content(
+                model="gemini-2.5-flash",
+                contents=[amabwiriza, f"--- Dosiye: {file_path} ---\n{kode}"]
+            )
+            
+            raporo_yose.append(f"## 📄 Dosiye: `{file_path}`\n{igisubizo.text}\n---")
+            
+        except Exception as e:
+            raporo_yose.append(f"## ⚠️ Ikibazo mu gusoma `{file_path}`\nNtibishobotse kuyisuzuma: {str(e)}\n---")
+
+ibisubizo_byanyuma = "\n".join(raporo_yose)
+print(ibisubizo_byanyuma)
+
+# 4. Kwandika raporo ahagaragara neza kuri GitHub Actions Summary
+summary_file = os.environ.get("GITHUB_STEP_SUMMARY")
+if summary_file:
+    with open(summary_file, "a", encoding="utf-8") as f:
+        f.write(ibisubizo_byanyuma)
