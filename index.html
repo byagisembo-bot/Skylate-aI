@@ -1,39 +1,38 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>🌌 SKYLATE AI</title>
-<style>body{margin:0;font-family:sans-serif;background:#0f0f2a;color:white;display:flex;flex-direction:column;height:100vh}header{text-align:center;padding:15px;background:#1a1a4a}#chat{flex:1;overflow-y:auto;padding:15px;max-width:700px;width:100%;margin:auto}.msg{padding:12px 15px;border-radius:15px;margin:8px 0;max-width:85%}.user{background:#00ffcc;color:black;margin-left:auto}.ai{background:white;color:black}#box{display:flex;gap:8px;padding:12px;background:#1a1a4a;max-width:700px;width:100%;margin:auto}input{flex:1;padding:12px;border-radius:20px;border:none;font-size:16px}button{padding:12px 16px;border-radius:20px;border:none;background:#00ffcc}#keybox{text-align:center;padding:8px;background:#222}#keybox input{width:320px;padding:8px;border-radius:10px}</style></head>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SKYLATE BOSS - AI NETWORK</title>
+<style>body{margin:0;font-family:sans-serif;background:#0f0f2a;color:white}header{text-align:center;padding:15px;background:#1a1a4a}#chat{max-width:700px;margin:auto;padding:15px;min-height:400px}.msg{padding:12px;border-radius:15px;margin:8px 0;max-width:85%}.boss{background:#00ffcc;color:black}.ai2{background:#ffcc00;color:black}.ai3{background:#ff66cc;color:black}.user{background:white;color:black;margin-left:auto}#box{display:flex;gap:8px;padding:12px;background:#1a1a4a;max-width:700px;margin:auto}input{flex:1;padding:12px;border-radius:20px;border:none}button{padding:12px;border-radius:20px;border:none;background:#00ffcc}#keybox{text-align:center;padding:8px}#keybox input{width:320px;padding:8px;border-radius:10px}</style></head>
 <body>
-<header><h1>🌌 SKYLATE AI</h1><p>AI yawe - Umeze nka Meta AI - byagisembo-bot</p></header>
-<div id="keybox"><input id="key" type="password" placeholder="Shyiramo GEMINI KEY (AQ... / AIza...) hano"></div>
-<div id="chat"><div class="msg ai">👋 Muraho! Ndi Skylate AI! Mbwira icyo ushaka!</div></div>
-<div id="box"><input id="q" placeholder="Bwira Skylate AI..."><button onclick="ask()">📤</button><button onclick="voice()">🎤</button></div>
+<header><h1>👑 SKYLATE BOSS</h1><p>AI Ihuza Izindi AI - Umuhuza Mukuru ni Wowe!</p></header>
+<div id="keybox"><input id="key" type="password" placeholder="Shyiramo GEMINI KEY hano"></div>
+<div id="chat"><div class="msg boss">👑 Ndi Skylate Boss! Nzahuza Izindi AI 2 Kugira Ngo Nguhe Igisubizo Kinini!</div></div>
+<div id="box"><input id="q" placeholder="Bwira Boss..."><button onclick="ask()">📤 HUZA AI</button></div>
 <script>
-let history=[{role:'user',parts:[{text:'You are Skylate AI, friendly like Meta AI. Answer simply in Kinyarwanda and English.'}]}];
 async function ask(){
-  let key=document.getElementById('key').value.trim();
-  let q=document.getElementById('q').value.trim();
-  if(!key){alert('Banza ushyiremo GEMINI KEY!');return;}
-  if(!q) return;
-  document.getElementById('q').value='';
-  let chat=document.getElementById('chat');
-  chat.innerHTML+='<div class="msg user">'+q+'</div>';
-  chat.innerHTML+='<div class="msg ai" id="thinking">Skylate irimo gutekereza...</div>';
-  chat.scrollTop=chat.scrollHeight;
-  history.push({role:'user',parts:[{text:q}]});
-  try{
-    let url='https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent';
-    let headers={'Content-Type':'application/json'};
-    if(key.startsWith('AIza')){ url+='?key='+key; }
-    else { headers['Authorization']='Bearer '+key; headers['x-goog-api-key']=key; }
-    let r=await fetch(url,{method:'POST',headers:headers,body:JSON.stringify({contents:history})});
-    let d=await r.json();
-    let ans=d.candidates?d.candidates[0].content.parts[0].text:'Ikibazo: '+JSON.stringify(d).slice(0,300);
-    document.getElementById('thinking').remove();
-    chat.innerHTML+='<div class="msg ai">🌌 <b>Skylate AI:</b> '+ans.replace(/\n/g,'<br>')+'</div>';
-    history.push({role:'model',parts:[{text:ans}]});
-    chat.scrollTop=chat.scrollHeight;
-  }catch(e){document.getElementById('thinking').innerHTML='Ikibazo: '+e;}
+ let key=document.getElementById('key').value.trim();
+ let q=document.getElementById('q').value.trim();
+ if(!key){alert('Shyiramo KEY!');return;} if(!q) return;
+ document.getElementById('q').value='';
+ let chat=document.getElementById('chat');
+ chat.innerHTML+='<div class="msg user">'+q+'</div>';
+ chat.innerHTML+='<div class="msg boss" id="t">Boss irimo guhuza Izindi AI...</div>';
+ async function callAI(name,prompt){
+   let url='https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent';
+   let headers={'Content-Type':'application/json'};
+   if(key.startsWith('AIza')) url+='?key='+key; else {headers['Authorization']='Bearer '+key; headers['x-goog-api-key']=key;}
+   let r=await fetch(url,{method:'POST',headers:headers,body:JSON.stringify({contents:[{role:'user',parts:[{text:prompt}]}]})});
+   let d=await r.json();
+   return d.candidates?d.candidates[0].content.parts[0].text:'Ntabwo nashoboye';
+ }
+ try{
+   let a1=await callAI('ai2','Uri AI ya 2 witwa SKYLATE LOVER. Subiza muri Kinyarwanda gito kandi mu ncamake. Ikibazo: '+q);
+   let a2=await callAI('ai3','Uri AI ya 3 witwa SKYLATE GENIUS. Subiza mu Cyongereza gito kandi mu ncamake. Ikibazo: '+q);
+   document.getElementById('t').remove();
+   chat.innerHTML+='<div class="msg ai2">💛 <b>SKYLATE LOVER (AI 2):</b><br>'+a1.replace(/\n/g,'<br>')+'</div>';
+   chat.innerHTML+='<div class="msg ai3">💖 <b>SKYLATE GENIUS (AI 3):</b><br>'+a2.replace(/\n/g,'<br>')+'</div>';
+   let finalAns=await callAI('boss','Uri SKYLATE BOSS. Huza ibisubizo 2: 1) '+a1+' 2) '+a2+' Uhuze ubisubize mu Kinyarwanda. Ikibazo cyari: '+q);
+   chat.innerHTML+='<div class="msg boss">👑 <b>BOSS - IGISUBIZO CYA NYUMA:</b><br>'+finalAns.replace(/\n/g,'<br>')+'</div>';
+   chat.scrollTop=chat.scrollHeight;
+ }catch(e){document.getElementById('t').innerHTML='Ikibazo: '+e;}
 }
-document.getElementById('q').addEventListener('keydown',e=>{if(e.key==='Enter')ask();});
-function voice(){var rec=new (window.SpeechRecognition||window.webkitSpeechRecognition)();rec.lang='rw-RW';rec.start();rec.onresult=function(e){document.getElementById('q').value=e.results[0][0].transcript;ask();}}
 </script>
 </body></html>
