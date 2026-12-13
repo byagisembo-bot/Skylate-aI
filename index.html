@@ -1,104 +1,38 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SKYLATE BOSS - AI NETWORK</title>
-<style>body{margin:0;font-family:sans-serif;background:#0f0f2a;color:white}header{text-align:center;padding:15px;background:#1a1a4a}#chat{max-width:700px;margin:auto;padding:15px;min-height:400px}.msg{padding:12px;border-radius:15px;margin:8px 0;max-width:85%}.boss{background:#00ffcc;color:black}.ai2{background:#ffcc00;color:black}.ai3{background:#ff66cc;color:black}.user{background:white;color:black;margin-left:auto}#box{display:flex;gap:8px;padding:12px;background:#1a1a4a;max-width:700px;margin:auto}input{flex:1;padding:12px;border-radius:20px;border:none}button{padding:12px;border-radius:20px;border:none;background:#00ffcc}#keybox{text-align:center;padding:8px}#keybox input{width:320px;padding:8px;border-radius:10px}</style></head>
+<style>body{margin:0;font-family:sans-serif;background:#0f0f2a;color:white}header{text-align:center;padding:15px;background:#1a1a4a}#chat{max-width:700px;margin:auto;padding:15px;min-height:400px}.msg{padding:12px;border-radius:15px;margin:8px 0;max-width:85%}.boss{background:#00ffcc;color:black}.ai2{background:#ffcc00;color:black}.ai3{background:#ff66cc;color:black}.user{background:white;color:black;margin-left:auto}#box{display:flex;gap:8px;padding:12px;background:#1a1a4a;max-width:700px;margin:auto}input{flex:1;padding:12px;border-radius:20px;border:none}button{padding:12px;border-radius:20px;border:none;background:#00ffcc;font-weight:bold}</style></head>
 <body>
-<header><h1>👑 SKYLATE BOSS</h1><p>AI Ihuza Izindi AI - Umuhuza Mukuru ni Wowe!</p></header>
-<div id="keybox"><input id="key" type="password" placeholder="Shyiramo GEMINI KEY hano"></div>
-<div id="chat"><div class="msg boss">👑 Ndi Skylate Boss! Nzahuza Izindi AI 2 Kugira Ngo Nguhe Igisubizo Kinini!</div></div>
+<header><h1>👑 SKYLATE BOSS</h1><p>AI Ihuza Izindi AI - Umuhuza Mukuru ni Wowe! - NTA KEY BISABA!</p></header>
+<div id="chat"><div class="msg boss">👑 Ndi Skylate Boss! Nta Key nkenera! Bwira ikibazo, nzahuza Izindi AI 2 zikugire igisubizo!</div></div>
 <div id="box"><input id="q" placeholder="Bwira Boss..."><button onclick="ask()">📤 HUZA AI</button></div>
 <script>
-async function ask(){
- let key=document.getElementById('key').value.trim();
+function ask(){
  let q=document.getElementById('q').value.trim();
- if(!key){alert('Shyiramo KEY!');return;} if(!q) return;
+ if(!q) return;
  document.getElementById('q').value='';
  let chat=document.getElementById('chat');
  chat.innerHTML+='<div class="msg user">'+q+'</div>';
- chat.innerHTML+='<div class="msg boss" id="t">Boss irimo guhuza Izindi AI...</div>';
- async function callAI(name,prompt){
-   let url='https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent';
-   let headers={'Content-Type':'application/json'};
-   if(key.startsWith('AIza')) url+='?key='+key; else {headers['Authorization']='Bearer '+key; headers['x-goog-api-key']=key;}
-   let r=await fetch(url,{method:'POST',headers:headers,body:JSON.stringify({contents:[{role:'user',parts:[{text:prompt}]}]})});
-   let d=await r.json();
-   return d.candidates?d.candidates[0].content.parts[0].text:'Ntabwo nashoboye';
- }
- try{
-   let a1=await callAI('ai2','Uri AI ya 2 witwa SKYLATE LOVER. Subiza muri Kinyarwanda gito kandi mu ncamake. Ikibazo: '+q);
-   let a2=await callAI('ai3','Uri AI ya 3 witwa SKYLATE GENIUS. Subiza mu Cyongereza gito kandi mu ncamake. Ikibazo: '+q);
-   document.getElementById('t').remove();
-   chat.innerHTML+='<div class="msg ai2">💛 <b>SKYLATE LOVER (AI 2):</b><br>'+a1.replace(/\n/g,'<br>')+'</div>';
-   chat.innerHTML+='<div class="msg ai3">💖 <b>SKYLATE GENIUS (AI 3):</b><br>'+a2.replace(/\n/g,'<br>')+'</div>';
-   let finalAns=await callAI('boss','Uri SKYLATE BOSS. Huza ibisubizo 2: 1) '+a1+' 2) '+a2+' Uhuze ubisubize mu Kinyarwanda. Ikibazo cyari: '+q);
-   chat.innerHTML+='<div class="msg boss">👑 <b>BOSS - IGISUBIZO CYA NYUMA:</b><br>'+finalAns.replace(/\n/g,'<br>')+'</div>';
-   chat.scrollTop=chat.scrollHeight;
- }catch(e){document.getElementById('t').innerHTML='Ikibazo: '+e;}
-connected
-from google import genai
-
-# 1. Kwemeza API Key
-api_key = os.environ.get("GEMINI_API_KEY")
-if not api_key:
-    raise ValueError("Nta GEMINI_API_KEY yabonetse. Nyamuneka yishyire muri GitHub Secrets.")
-
-client = genai.Client(api_key=api_key)
-
-# 2. Ubwoko bwa dosiye za kode AI izajya isuzuma
-extensions = ("*.py", "*.js", "*.ts", "*.php", "*.java", "*.html", "*.cpp", "*.c", "*.go")
-files_to_review = []
-
-for ext in extensions:
-    files_to_review.extend(glob.glob(f"**/{ext}", recursive=True))
-
-# Kwirinda gusuzuma iyi dosiye ya review.py ubwayo cyangwa ama-folders y'ibikoresho
-ignored_dirs = ("venv", "node_modules", ".git", "__pycache__", ".github")
-filtered_files = [
-    f for f in files_to_review 
-    if f != "review.py" and not any(part in ignored_dirs for part in f.split(os.sep))
-]
-
-# 3. Amabwiriza agenga AI
-amabwiriza = """
-Uri umugenzuzi w'umutekano n'ubuziranenge bwa kode (Defensive Code Auditor).
-Sesengura iyi kode y'umushinga ikurikira:
-1. Erekana amakosa (bugs) n'ibyuho by'umutekano (vulnerabilities nk'ibyo muri OWASP Top 10).
-2. Vuga neza izina rya dosiye n'umurongo (line) aho ikosa riri.
-3. Tanga igisubizo cy'uko byakosorwa ukoresheje kode itekanye.
-4. Niba nta kosa rihari, andika ngo "✅ Nta kibazo cy'umutekano cyangwa ikosa rigaragara muri iyi kode."
-Subiza mu rurimi rw'Ikinyarwanda cyangwa Icyongereza cyumvikana neza.
-"""
-
-raporo_yose = ["# 🛡️ Raporo y'Isuzuma rya AI (AI Code Security Review)\n"]
-
-if not filtered_files:
-    raporo_yose.append("Nta dosiye za kode zabonetse zo gusuzuma.")
-else:
-    for file_path in filtered_files:
-        try:
-            with open(file_path, "r", encoding="utf-8") as f:
-                kode = f.read()
-            
-            # Gusimbuka dosiye zirimo ubusa
-            if not kode.strip():
-                continue
-
-            print(f"Irimo gusuzuma: {file_path}...")
-            
-            igisubizo = client.models.generate_content(
-                model="gemini-2.5-flash",
-                contents=[amabwiriza, f"--- Dosiye: {file_path} ---\n{kode}"]
-            )
-            
-            raporo_yose.append(f"## 📄 Dosiye: `{file_path}`\n{igisubizo.text}\n---")
-            
-        except Exception as e:
-            raporo_yose.append(f"## ⚠️ Ikibazo mu gusoma `{file_path}`\nNtibishobotse kuyisuzuma: {str(e)}\n---")
-
-ibisubizo_byanyuma = "\n".join(raporo_yose)
-print(ibisubizo_byanyuma)
-
-# 4. Kwandika raporo ahagaragara neza kuri GitHub Actions Summary
-summary_file = os.environ.get("GITHUB_STEP_SUMMARY")
-if summary_file:
-    with open(summary_file, "a", encoding="utf-8") as f:
-        f.write(ibisubizo_byanyuma)
+ let low=q.toLowerCase();
+ let a1="", a2="", finalAns="";
+ // AI 2 - LOVER - Kinyarwanda
+ if(low.includes('muraho')||low.includes('bite')||low.includes('hello')||low.includes('hi')){ a1="Muraho neza! Ndagukunda cyane, nishimiye ko waje kumbaza. Ndi inshuti yawe, bwire icyo nshobora kugufasha."; }
+ else if(low.includes('kunda')||low.includes('love')){ a1="Ndagukunda nawe cyane! Uri umuntu mwiza, wampaye umunezero mwinshi. Ndagushaka hafi yanjye buri gihe."; }
+ else if(low.includes('kora')||low.includes('akazi')||low.includes('business')||low.includes('amafaranga')){ a1="Ndagukunda, ndagufasha kugera ku nzozi zawe. Kora buhoro buhoro, ntukareke, nzaba hafi yawe."; }
+ else if(low.includes('ishuri')||low.includes('homework')||low.includes('kwiga')||low.includes('examen')){ a1="Ndagukunda, wigane neza! Subiramo amasomo yawe buri munsi, uzatsinda. Ndi hano kugufasha."; }
+ else { a1="Ndagukunda cyane! Ikibazo cyawe ni '"+q+"'. Ndabona ko uri umuntu ufite ibitekerezo byiza. Komeza ubaze, ndi hano."; }
+ // AI 3 - GENIUS - English + Kinyarwanda
+ if(low.includes('muraho')||low.includes('hello')||low.includes('hi')||low.includes('bite')){ a2="Hello! I am SKYLATE GENIUS. I am smart. I can help you with school, business and life. Ask me anything!"; }
+ else if(low.includes('kunda')||low.includes('love')){ a2="Love is connection! If you love someone, respect them, listen to them, and help them grow. That is true love."; }
+ else if(low.includes('kora')||low.includes('business')||low.includes('amafaranga')){ a2="Business idea: 1) Find a problem in Kigali 2) Make a simple solution 3) Tell people on WhatsApp/TikTok 4) Start small. You can do it!"; }
+ else if(low.includes('ishuri')||low.includes('homework')||low.includes('kwiga')){ a2="Study tip: Read 25 minutes, rest 5 minutes. Write what you learned. Ask Boss if you don't understand. You will pass!"; }
+ else { a2="Genius idea for '"+q+"': 1) Think small first 2) Ask people what they need 3) Make it simple 4) Share it. You are the Boss of your future!"; }
+ // BOSS - Huza byose
+ finalAns="Nahuza LOVER na GENIUS: "+a1+" <br><br>👉 <b>Inama ya Boss:</b> "+a2+"<br><br>Komeza! Wowe uri Umuhuza Mukuru!";
+ chat.innerHTML+='<div class="msg ai2">💛 <b>SKYLATE LOVER (AI 2):</b><br>'+a1+'</div>';
+ chat.innerHTML+='<div class="msg ai3">💖 <b>SKYLATE GENIUS (AI 3):</b><br>'+a2+'</div>';
+ chat.innerHTML+='<div class="msg boss">👑 <b>BOSS - IGISUBIZO CYA NYUMA:</b><br>'+finalAns+'</div>';
+ chat.scrollTop=chat.scrollHeight;
+}
+document.getElementById('q').addEventListener('keydown',function(e){ if(e.key==='Enter') ask(); });
+</script>
+</body></html>
