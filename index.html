@@ -1,37 +1,51 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SKYLATE BOSS - 10 AI NETWORK</title>
-<style>body{margin:0;font-family:sans-serif;background:#0f0f2a;color:white}header{text-align:center;padding:15px;background:#1a1a4a}#chat{max-width:750px;margin:auto;padding:15px;min-height:400px}.msg{padding:12px;border-radius:15px;margin:8px 0;max-width:90%}.boss{background:#00ffcc;color:black;font-weight:bold}.user{background:white;color:black;margin-left:auto}.c1{background:#ffcc00;color:black}.c2{background:#ff66cc;color:black}.c3{background:#66ccff;color:black}.c4{background:#99ff99;color:black}.c5{background:#ff9999;color:black}.c6{background:#cc99ff;color:black}.c7{background:#ffff99;color:black}.c8{background:#ff9966;color:black}.c9{background:#66ffcc;color:black}.c10{background:#ffffff;color:black}#box{display:flex;gap:8px;padding:12px;background:#1a1a4a;max-width:750px;margin:auto}input{flex:1;padding:12px;border-radius:20px;border:none}button{padding:12px;border-radius:20px;border:none;background:#00ffcc;font-weight:bold}</style></head>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SKYLATE BOSS - 10 AI INYABWENGE</title>
+<style>body{margin:0;font-family:sans-serif;background:#0f0f2a;color:white}header{text-align:center;padding:15px;background:#1a1a4a}#chat{max-width:750px;margin:auto;padding:15px;min-height:400px}.msg{padding:12px;border-radius:15px;margin:8px 0;max-width:90%}.boss{background:#00ffcc;color:black;font-weight:bold}.user{background:white;color:black;margin-left:auto}.c1{background:#ffcc00;color:black}.c2{background:#ff66cc;color:black}.c3{background:#66ccff;color:black}.c4{background:#99ff99;color:black}.c5{background:#ff9999;color:black}.c6{background:#cc99ff;color:black}.c7{background:#ffff99;color:black}.c8{background:#ff9966;color:black}.c9{background:#66ffcc;color:black}.c10{background:#fff;color:black}#box{display:flex;gap:8px;padding:12px;background:#1a1a4a;max-width:750px;margin:auto}input{flex:1;padding:12px;border-radius:20px;border:none}button{padding:12px;border-radius:20px;border:none;background:#00ffcc;font-weight:bold}#keybox{text-align:center;padding:8px}#keybox input{width:320px;padding:8px;border-radius:10px}</style></head>
 <body>
-<header><h1>👑 SKYLATE BOSS - 10 AI</h1><p>AI 10 Ziganira Hagati Yazo - Wowe Uri Umuhuza Mukuru! - NTA KEY!</p></header>
-<div id="chat"><div class="msg boss">👑 Ndi BOSS! Ndi kumwe na AI 10! Bwira ikibazo, zose zizagusubiza!</div></div>
-<div id="box"><input id="q" placeholder="Bwira Boss na AI 10..."><button onclick="ask()">📤 HUZA AI 10</button></div>
+<header><h1>👑 SKYLATE BOSS - 10 AI INYABWENGE</h1><p>AI 10 Zitekereza Nyakuri - Wowe Uri Umuhuza!</p></header>
+<div id="keybox"><input id="key" type="password" placeholder="Shyiramo GROQ KEY gsk_... hano"></div>
+<div id="chat"><div class="msg boss">👑 Ndi BOSS! Shyiramo KEY yawe, nzahuza AI 10 Inyabwenge Nyakuri!</div></div>
+<div id="box"><input id="q" placeholder="Bwira Boss..."><button onclick="ask()">📤 HUZA AI 10</button></div>
 <script>
-function ask(){
- let q=document.getElementById('q').value.trim(); if(!q) return;
+async function callGroq(key, persona, q){
+ let r=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},body:JSON.stringify({model:'llama-3.3-70b-versatile',messages:[{role:'system',content:persona},{role:'user',content:q}],temperature:0.7,max_tokens:250})});
+ let d=await r.json();
+ if(d.error) return 'Ikibazo: '+d.error.message;
+ return d.choices[0].message.content;
+}
+async function ask(){
+ let key=document.getElementById('key').value.trim();
+ let q=document.getElementById('q').value.trim();
+ if(!key){alert('Shyiramo GROQ KEY yawe!');return;} if(!q) return;
  document.getElementById('q').value='';
  let chat=document.getElementById('chat');
  chat.innerHTML+='<div class="msg user">'+q+'</div>';
- let low=q.toLowerCase();
- let base = q;
- let answers=[
-  {n:"💛 LOVER", c:"c1", t: low.includes('kunda')||low.includes('love') ? "Ndagukunda cyane! Uri mwiza, ndagushaka hafi yanjye buri gihe. Urukundo ni ukwita no kubabarirana." : "Ndagukunda! Ikibazo cyawe '"+base+"' ni cyiza. Ndi hano kugukunda no kugufasha."},
-  {n:"💖 GENIUS", c:"c2", t: low.includes('business')||low.includes('amafaranga') ? "Genius Idea: Shaka ikibazo i Kigali, gikore igisubizo gito, ugicurure kuri WhatsApp. Tangira uyu munsi!" : "Genius: Tekereza gito, kora kinini. Andika ibitekerezo 3, hitamo kimwe, tangira uyu munsi."},
-  {n:"🩺 DOCTOR AI", c:"c3", t: low.includes('kurwara')||low.includes('murwaye')||low.includes('umutwe') ? "Nywa amazi menshi, ryama neza, ntukarwe. Niba ukomeje kurwara jya kwa muganga vuba." : "Ubuzima bwawe ni ubutunzi. Nywa amazi, kora sport gato, ryama amasaha 7-8."},
-  {n:"📚 TEACHER AI", c:"c4", t: low.includes('ishuri')||low.includes('homework') ? "Wiga neza: Soma iminota 25, ruhuka 5. Andika ibyo wize. Uzatsinda!" : "Icyo wabajije '"+base+"' - gerageza kukigabanya mo ibice 3 bito, uzacyumva vuba."},
-  {n:"💼 BUSINESS AI", c:"c5", t: "Business: Abantu bazagura niba ubafashije. Kora ibintu abantu bakeneye i Kigali, ugurisha ku giciro cyiza."},
-  {n:"🎵 MUSIC AI", c:"c6", t: "Muziki: Ririmba indirimbo ikunda, uzumva umunezero. Niba ushaka kuririmba, tangira ufashe telefone yawe urekore."},
-  {n:"⚽ FOOTBALL AI", c:"c7", t: "Football: Kora imyitozo buri munsi, kira neza, wubahirize ikipe yawe. Uzaba star nka Mbappe!"},
-  {n:"😂 COMEDY AI", c:"c8", t: "Hahaha! Wabajije '"+base+"' - Nka uko umunyeshuri abaza mwarimu niba examen izaba yoroshye! Komeza useke, ubuzima ni bugufi!"},
-  {n:"🙏 PASTOR AI", c:"c9", t: "Imana iguhe amahoro. Senga, wizere, kora neza. Ibibazo byawe bizakemuka, ntucike intege."},
-  {n:"🔬 SCIENTIST AI", c:"c10", t: "Science: Buri kibazo gifite igisubizo. Gerageza, ubaze 'Kuki?', urebe, wandike ibyo wabonye. Uko niko siyanse ikora."}
+ chat.innerHTML+='<div class="msg boss" id="t">⏳ Boss irimo guhuza AI 10 Inyabwenge...</div>';
+ let personas=[
+  {n:'💛 LOVER',c:'c1',p:'Uri SKYLATE LOVER. Uvuga Ikinyarwanda gusa, ukunda abantu, uvuga mu magambo make, urukundo, wita ku muntu.'},
+  {n:'💖 GENIUS',c:'c2',p:'Uri SKYLATE GENIUS. Utanga ibitekerezo byihuta by ubwenge, uvuga Ikinyarwanda + English, mu ncamake.'},
+  {n:'🩺 DOCTOR',c:'c3',p:'Uri DOCTOR AI. Utanga inama z ubuzima zizewe, uvuga Ikinyarwanda, mu ncamake. Ntukavuge ko uri muganga nyakuri.'},
+  {n:'📚 TEACHER',c:'c4',p:'Uri TEACHER AI. Wigisha mu buryo bworoshye, Ikinyarwanda, utanga urugero rumwe.'},
+  {n:'💼 BUSINESS',c:'c5',p:'Uri BUSINESS AI. Utanga inama za business i Kigali, Rwanda, mu ncamake, Ikinyarwanda.'},
+  {n:'🎵 MUSIC',c:'c6',p:'Uri MUSIC AI. Uvuga ibya muziki, abahanzi ba Rwanda, mu ncamake, Ikinyarwanda.'},
+  {n:'⚽ FOOTBALL',c:'c7',p:'Uri FOOTBALL AI. Uvuga ibya football, Rayon, APR, Arsenal, mu ncamake, Ikinyarwanda.'},
+  {n:'😂 COMEDY',c:'c8',p:'Uri COMEDY AI. Usekeshanya gato ariko wubahiriza umuntu, Ikinyarwanda, mu ncamake.'},
+  {n:'🙏 PASTOR',c:'c9',p:'Uri PASTOR AI. Utanga ihumure, amahoro, uvuga Ikinyarwanda cyiza, mu ncamake.'},
+  {n:'🔬 SCIENTIST',c:'c10',p:'Uri SCIENTIST AI. Usobanura ibintu bya science mu buryo bworoshye, Ikinyarwanda, mu ncamake.'}
  ];
- let all="";
- answers.forEach(a=>{
-   chat.innerHTML+='<div class="msg '+a.c+'"><b>'+a.n+' (AI):</b><br>'+a.t+'</div>';
-   all+=a.n+": "+a.t+" ";
- });
- chat.innerHTML+='<div class="msg boss">👑 <b>BOSS - IGISUBIZO CYA NYUMA CYA AI 10:</b><br>Nahuza AI 10 zose: LOVER aragukunda, GENIUS atanze igitekerezo, DOCTOR arakwitaho, TEACHER arakwigisha, BUSINESS araguha inama y amafaranga, MUSIC, FOOTBALL, COMEDY, PASTOR na SCIENTIST bose barakwifurije ibyiza kuri "'+base+'". Wowe uri Boss wabo!</div>';
- chat.scrollTop=chat.scrollHeight;
+ try{
+  let results=[];
+  for(let a of personas){
+    let ans=await callGroq(key,a.p,q);
+    results.push(a.n+': '+ans);
+    document.getElementById('t').innerHTML='⏳ Hamaze gusubiza: '+results.length+'/10...';
+    chat.innerHTML+='<div class="msg '+a.c+'"><b>'+a.n+'</b><br>'+ans.replace(/\n/g,'<br>')+'</div>';
+  }
+  let bossAns=await callGroq(key,'Uri SKYLATE BOSS. Huza ibisubizo 10 bya AI mu gisubizo kimwe cyiza mu Kinyarwanda, mu ncamake.', 'Ikibazo: '+q+' Ibisubizo: '+results.join(' | '));
+  document.getElementById('t').remove();
+  chat.innerHTML+='<div class="msg boss">👑 <b>BOSS - IGISUBIZO CYA NYUMA:</b><br>'+bossAns.replace(/\n/g,'<br>')+'</div>';
+  chat.scrollTop=chat.scrollHeight;
+ }catch(e){ document.getElementById('t').innerHTML='Ikibazo: '+e; }
 }
 document.getElementById('q').addEventListener('keydown',function(e){ if(e.key==='Enter') ask(); });
 </script>
