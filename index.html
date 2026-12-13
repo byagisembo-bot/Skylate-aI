@@ -8,7 +8,7 @@
 <div id="box"><input id="q" placeholder="Bwira Boss..."><button onclick="ask()">📤 HUZA AI 10</button></div>
 <script>
 async function callGroq(key, persona, q){
- let r=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},body:JSON.stringify({model:'llama-3.3-70b-versatile',messages:[{role:'system',content:persona},{role:'user',content:q}],temperature:0.7,max_tokens:250})});
+ let r=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},body:JSON.stringify({model:'llama-3.1-8b-instant',messages:[{role:'system',content:persona},{role:'user',content:q}],temperature:0.7,max_tokens:250})});
  let d=await r.json();
  if(d.error) return 'Ikibazo: '+d.error.message;
  return d.choices[0].message.content;
@@ -24,7 +24,7 @@ async function ask(){
  let personas=[
   {n:'💛 LOVER',c:'c1',p:'Uri SKYLATE LOVER. Uvuga Ikinyarwanda gusa, ukunda abantu, uvuga mu magambo make, urukundo, wita ku muntu.'},
   {n:'💖 GENIUS',c:'c2',p:'Uri SKYLATE GENIUS. Utanga ibitekerezo byihuta by ubwenge, uvuga Ikinyarwanda + English, mu ncamake.'},
-  {n:'🩺 DOCTOR',c:'c3',p:'Uri DOCTOR AI. Utanga inama z ubuzima zizewe, uvuga Ikinyarwanda, mu ncamake. Ntukavuge ko uri muganga nyakuri.'},
+  {n:'🩺 DOCTOR',c:'c3',p:'Uri DOCTOR AI. Utanga inama z ubuzima zizewe, uvuga Ikinyarwanda, mu ncamake.'},
   {n:'📚 TEACHER',c:'c4',p:'Uri TEACHER AI. Wigisha mu buryo bworoshye, Ikinyarwanda, utanga urugero rumwe.'},
   {n:'💼 BUSINESS',c:'c5',p:'Uri BUSINESS AI. Utanga inama za business i Kigali, Rwanda, mu ncamake, Ikinyarwanda.'},
   {n:'🎵 MUSIC',c:'c6',p:'Uri MUSIC AI. Uvuga ibya muziki, abahanzi ba Rwanda, mu ncamake, Ikinyarwanda.'},
